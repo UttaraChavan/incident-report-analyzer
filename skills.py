@@ -1,19 +1,19 @@
-def greet(name: str, excited: bool = False) -> str:
-    if excited:
-        return f"Hi {name}!"
-    return f"Hi {name}"
-
-langs: list[str] = ['Java', 'Go']
-langs.append('Python')
-years: dict[str, int] = {'Java':10, 'Go':2}
-years['Python'] = 2
-
-for lang, year in years.items():
-    print(f"{lang}: {year}")
-
-short = [x.lower() for x in langs if len(x) < 5]
-
-print(f"{greet("Uttara", True)}, {short}")
+# def greet(name: str, excited: bool = False) -> str:
+#     if excited:
+#         return f"Hi {name}!"
+#     return f"Hi {name}"
+#
+# langs: list[str] = ['Java', 'Go']
+# langs.append('Python')
+# years: dict[str, int] = {'Java':10, 'Go':2}
+# years['Python'] = 2
+#
+# for lang, year in years.items():
+#     print(f"{lang}: {year}")
+#
+# short = [x.lower() for x in langs if len(x) < 5]
+#
+# print(f"{greet("Uttara", True)}, {short}")
 
 def missing_skills(job_skilss: list[str], my_skills: list[str]) -> list[str]:
     """Return the job skills that I dont have"""
