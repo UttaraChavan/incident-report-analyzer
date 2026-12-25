@@ -4,7 +4,9 @@ from pydantic import BaseModel, Field
 
 class Incident(BaseModel):
     title: str = Field(description="Short name for the incident")
-    trigger: str = Field(description="The event that set it off")
+    trigger: str = Field(description="The event that started the outage. "
+                                     "Not the cause that made the outage possible. "
+                                     "but do not use outside knowledge.")
     root_cause: str = Field(
         description="The underlying weakness that let the trigger cause an outage. "
                     "Not the trigger itself, and not the impact on users or systems."
@@ -22,7 +24,10 @@ class Incident(BaseModel):
     "other: none of the above.")
     detection: str | None = Field(description="How the team found out, Use null if the report doesn't say")
     fix: str | None = Field(description="What restored service, Use null if the report doesn't say")
-    prevention: list[str] = Field(description="Changes to stop a repeat")
+    prevention: list[str] = Field(description="Specific changes made or planned to avoid recurrence. "
+                                              "Not the steps that remediated the issue. "
+                                              "List each change once. Empty list if no action taken to avoid recurrence. "
+                                              "Empty list if the report states none.")
     duration_minutes: int | None = Field(
         description="Minutes from the start of customer impact until service was restored. "
                     "Exclude later cleanup. Null if not stated."
