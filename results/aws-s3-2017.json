@@ -1,0 +1,15 @@
+{
+  "title": "Amazon S3 Service Disruption in US-EAST-1 (February 28, 2017)",
+  "trigger": "An authorized S3 team member executed a command at 9:37AM PST intended to remove a small number of servers for an S3 billing-related subsystem, but one input was entered incorrectly and a larger set of servers was removed, including servers supporting the index and placement subsystems.",
+  "root_cause": "The capacity-removal tool allowed too much capacity to be removed too quickly, and it had no safeguard to prevent removal when it would take a subsystem below its minimum required capacity level. Removing a significant portion of capacity forced the index and placement subsystems to require full restarts, which took longer than expected.",
+  "cause_category": "missing_safeguard",
+  "detection": null,
+  "fix": "The index and placement subsystems were fully restarted and completed recovery, with the placement subsystem finishing at 1:54PM PST, after which S3 operated normally.",
+  "prevention": [
+    "Modified the capacity-removal tool to remove capacity more slowly",
+    "Added safeguards to prevent capacity removal when it would take any subsystem below its minimum required capacity level",
+    "Auditing other operational tools to ensure similar safety checks are in place",
+    "Reprioritized planned further partitioning of the index subsystem to begin immediately"
+  ],
+  "duration_minutes": 257
+}

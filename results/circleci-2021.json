@@ -1,0 +1,13 @@
+{
+  "title": "Jobs stuck in not running state after non-backwards-compatible database schema change",
+  "trigger": "A deploy at 18:50 UTC that changed a field type in the distribution database",
+  "root_cause": "The distribution service stops on bad data and retries from the start, so data written in the new field type (and data written between deploys that became unreadable after rollback) blocked distribution for all executors. The schema change was not backwards compatible and the distributor had no safeguard to contain its effects.",
+  "cause_category": "missing_safeguard",
+  "detection": "Errors and alerts related to the distribution failure appeared immediately after the deploy",
+  "fix": "Rolled back the schema change, then quickly wrote, built, and manually deployed a modification that let the distribution system ignore the affected field. Compute capacity was manually scaled to handle the backlog.",
+  "prevention": [
+    "Identified gaps in the testing strategy and implementing fixes to prevent an identical incident",
+    "Changing how the distributor reacts when encountering unexpected data so this kind of deploy does not impact all jobs in the system"
+  ],
+  "duration_minutes": 89
+}

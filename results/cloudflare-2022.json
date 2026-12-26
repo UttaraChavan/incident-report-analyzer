@@ -1,0 +1,15 @@
+{
+  "title": "Cloudflare outage on June 21, 2022",
+  "trigger": "A change deployed to the spines of the MCP-enabled data centers, which re-ordered policy terms in the prefix advertisement policy so that the REJECT-THE-REST term came before the site-local terms, causing site-local prefixes to be withdrawn.",
+  "root_cause": "The stagger policy for the rollout did not include MCP data centers until the final step, and the change procedure did not catch the error before it reached all spines. The policy statement was also not protected against unintended term ordering, so a re-ordering could withdraw a critical subset of prefixes.",
+  "cause_category": "missing_safeguard",
+  "detection": "Internal Cloudflare incident declared at 06:32 UTC. The report does not describe how the problem was first detected.",
+  "fix": "Engineers verified the root cause on a router, then reverted the problematic change. Backup procedures were used to take control of the affected locations. The first data center came back online at 06:58 UTC, and all data centers were online and working correctly by 07:42 UTC, when the last revert was completed.",
+  "prevention": [
+    "Include MCP-specific test and deploy procedures in change procedures and automation to ensure there are no unintended consequences",
+    "Redesign the policy statement that caused the incorrect routing advertisement to prevent unintentional incorrect ordering",
+    "Automation improvements that enforce an improved stagger policy for rollouts of network configuration",
+    "Provide an automated commit-confirm rollback"
+  ],
+  "duration_minutes": 75
+}

@@ -1,0 +1,15 @@
+{
+  "title": "us-east-1 outage from mis-typed remote reboot command",
+  "trigger": "An operator mis-typed a reboot command using the remote-execution tooling, which targeted all servers in the data center instead of a select set of new systems, rebooting all us-east-1 API systems and customer instances simultaneously at 2014-05-27T20:13Z.",
+  "root_cause": "The remote-execution tooling did not have enough input validation to block a mistyped target from rebooting every server in the data center without extra steps or confirmation. The tool issued the reboot to all servers immediately. The extended API outage also stemmed from control plane stateful components that could not come back online after the full reboot because they did not keep enough history, a design choice that favors unavailability over split brain.",
+  "cause_category": "missing_safeguard",
+  "detection": null,
+  "fix": "Customer instances came back as the TFTP boot throttles were removed, with most instances online over the following 20-30 minutes. Operators rebooted the nodes affected by a network card driver DHCP bug, and the extended API outage was resolved through manual recovery of the stateful control plane components.",
+  "prevention": [
+    "Dramatically improve tooling so input validation is much stricter and does not allow all servers or control plane servers to be rebooted simultaneously",
+    "Begin immediate fixes to tools operators use to mitigate this, and rethink which tools are necessary so full-power tools are not the only means of performing routine tasks",
+    "Determine extra control plane recovery steps so all nodes can be safely rebooted simultaneously without operator intervention, recording state in each node",
+    "Assess migrating customer instances off older legacy hardware platforms more aggressively, case by case"
+  ],
+  "duration_minutes": 77
+}

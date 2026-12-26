@@ -2,7 +2,6 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-import incident
 from incident import Incident
 from llm import client
 

@@ -1,0 +1,13 @@
+{
+  "title": "October 4 global backbone network outage",
+  "trigger": "A command issued during routine maintenance to assess global backbone capacity unintentionally took down all connections in the backbone network.",
+  "root_cause": "A bug in the audit tool that checks commands like these prevented it from properly stopping the command.",
+  "cause_category": "software_bug",
+  "detection": null,
+  "fix": "Engineers were sent onsite to the data centers to debug the issue and restart the systems, which confirmed the issue and brought the backbone back online. Services then came back up as connectivity was restored, with load increased carefully.",
+  "prevention": [
+    "Simulate a global backbone outage in future storm drills",
+    "Strengthen testing, drills, and overall resilience"
+  ],
+  "duration_minutes": null
+}

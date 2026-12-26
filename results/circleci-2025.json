@@ -1,0 +1,17 @@
+{
+  "title": "CircleCI UI and build triggering outage caused by manually applied WAF rule",
+  "trigger": "An operator manually modified WAF configuration outside the Terraform pipeline, believing they were taking read-only actions, and the change blocked legitimate traffic to CircleCI services at 00:16 UTC.",
+  "root_cause": "A misconfiguration in IAM controls allowed a specific role to make changes to WAF infrastructure without using infrastructure-as-code tooling, so a manual change could bypass the Terraform process with no check to stop it.",
+  "cause_category": "missing_safeguard",
+  "detection": "Monitoring systems detected degraded performance across multiple services from 00:26 UTC. The unauthorized WAF change was identified by automated Terraform drift detection at 01:35 UTC.",
+  "fix": "The problematic WAF rule was reverted from both affected CloudFront distributions at 01:41 UTC, after which traffic was routed properly again.",
+  "prevention": [
+    "Implemented stricter IAM policies that prevent direct modification of infrastructure managed by the infrastructure-as-code pipeline",
+    "Enhancing Terraform drift detection to provide faster alerts when critical infrastructure components deviate from their expected state",
+    "Adding technical guardrails to ensure all configuration management follows the infrastructure-as-code approach",
+    "Establishing better protocols for implementing and testing WAF rules before they reach production environments",
+    "Adding monitoring specifically for WAF behavior and traffic patterns",
+    "Investigating Security Control Policies (SCPs) to provide organization-wide restrictions on IAM roles for critical systems such as WAFs"
+  ],
+  "duration_minutes": 93
+}

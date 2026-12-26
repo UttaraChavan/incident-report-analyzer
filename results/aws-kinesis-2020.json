@@ -1,0 +1,21 @@
+{
+  "title": "Amazon Kinesis disruption in US-EAST-1 on November 25, 2020",
+  "trigger": "A relatively small addition of capacity to the Kinesis front-end fleet, begun at 2:44 AM PST and finished at 3:47 AM PST",
+  "root_cause": "The front-end fleet's design had each server maintain operating system threads for every other server in the fleet, so thread count grew with fleet size. The added capacity pushed all servers past the maximum thread count allowed by an operating system configuration. Cache (shard-map) construction then failed to complete, leaving front-end servers with useless shard-maps that prevented routing requests to back-end clusters.",
+  "cause_category": "capacity_limit",
+  "detection": "The first alarms began firing at 5:15 AM PST for errors on putting and getting Kinesis records",
+  "fix": "Removal of the additional capacity that triggered the event, followed by a full restart of the front-end fleet. Servers were configured to obtain data directly from the authoritative metadata store during bootstrap, and traffic was added slowly as servers came back online. Kinesis fully returned to normal at 10:23 PM PST.",
+  "prevention": [
+    "Move to larger CPU and memory servers and reduce the total number of servers, lowering the threads required by each server",
+    "Add fine-grained alarming for thread consumption in the service",
+    "Finish testing an increase in operating system thread count limits",
+    "Make changes to improve the cold-start time for the front-end fleet",
+    "Move the front-end server cache to a dedicated fleet",
+    "Move large AWS services such as CloudWatch to a separate, partitioned front-end fleet",
+    "Greatly accelerate cellularization of the front-end fleet to match the back-end",
+    "Modify Cognito webservers so they can sustain Kinesis API errors without exhausting their buffers",
+    "Change CloudWatch to persist 3 hours of metric data in the CloudWatch local metrics data store, deployed globally in the coming weeks after completion in US-EAST-1",
+    "Change support training so support engineers are regularly trained on the backup tool for posting to the Service Health Dashboard"
+  ],
+  "duration_minutes": 1028
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Cloudflare backbone configuration error outage on July 17, 2020",
+  "trigger": "A one-line configuration change on an Atlanta backbone router, made to remove some Atlanta backbone traffic, removed the prefix-list condition from a BGP policy term and started leaking all BGP routes into the backbone.",
+  "root_cause": "The backbone had no maximum-prefix limit on its BGP sessions, so one router's misconfiguration could propagate all its BGP routes across the backbone. Local routes at edge routers had a local-preference of 100, while the leaked routes carried 200, so traffic for local compute nodes was pulled to Atlanta. The team also edited the prefix-list rather than deactivating the term, which was the intended correct change.",
+  "cause_category": "missing_safeguard",
+  "detection": null,
+  "fix": "The Atlanta router was disabled and traffic began flowing normally again at 21:39.",
+  "prevention": [
+    "Introduce a maximum-prefix limit on backbone BGP sessions, to be deployed on Monday, July 20",
+    "Change the BGP local-preference for local server routes so a single location cannot attract other locations' traffic similarly; deployed following the incident",
+    "Global change to the backbone configuration already made to prevent recurrence"
+  ],
+  "duration_minutes": 27
+}

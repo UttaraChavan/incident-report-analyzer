@@ -1,0 +1,12 @@
+{
+  "title": "Leap second causes negative RTT and RRDNS panic in Cloudflare DNS resolution",
+  "trigger": "A leap second at midnight UTC on New Year's Day caused the clock to go backwards during DNS resolutions.",
+  "root_cause": "RRDNS computed upstream resolver response times as the difference between two time.Now() readings, assuming the difference could never be negative. Go's time.Now() is not monotonic, so when time moved backwards the measured RTT became negative. Smoothing over repeated measurements eventually produced a negative value, which was passed to rand.Int63n() in the weighted resolver selection code. That function panics on negative input.",
+  "cause_category": "software_bug",
+  "detection": null,
+  "fix": "A patch was applied so RRDNS forgets current upstream performance and renormalizes if time skips backwards, which stops negative values being recorded in server selection. All RRDNS servers were then restarted to clear the problem. The most affected machines were patched within 90 minutes, and the fix was rolled out worldwide by 06:45 UTC.",
+  "prevention": [
+    "Inspecting all code to ensure there are no other leap second sensitive uses of time intervals"
+  ],
+  "duration_minutes": 405
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Slack outage on January 4, 2021",
+  "trigger": "Part of the AWS networking infrastructure, one of Slack's Transit Gateways, became overloaded and saturated, dropping packets as traffic surged on the first Monday back after the holidays.",
+  "root_cause": "Slack's AWS Transit Gateways did not scale fast enough to handle the sudden traffic increase, even though Slack's own serving systems scaled quickly to meet peaks.",
+  "cause_category": "capacity_limit",
+  "detection": "An external monitoring service paged the team while error rates were creeping up during the Americas morning.",
+  "fix": "AWS engineers, alerted by their own internal monitoring, manually increased Transit Gateway capacity. The change had rolled out across all Availability Zones by 10:40am PST, and the network, error rates and latency returned to normal.",
+  "prevention": [
+    "AWS is reviewing Transit Gateway scaling algorithms for large packet-per-second increases as part of its post-incident process.",
+    "Slack plans to request a preemptive upscaling of its Transit Gateways at the end of the next holiday season.",
+    "Dashboard and alerting service instances will be run in the same VPC as their backend databases to remove the dependency on Transit Gateways.",
+    "Slack will regularly load test provision-service.",
+    "Slack will reevaluate its health-checking and autoscaling configurations to prevent inadvertently overloading provision-service."
+  ],
+  "duration_minutes": 135
+}
